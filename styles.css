@@ -65,6 +65,10 @@ input:hover, input:focus{
     box-shadow: 4px 4px 4px rgb(231, 231, 231) ;
 }
 
+input:invalid{
+    background-color: #e4b6b6 !important;
+    border: red 1px solid !important;
+}
 .read-option{
     appearance: none;
     border: none;

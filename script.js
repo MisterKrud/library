@@ -23,22 +23,6 @@ cancelButton.addEventListener("click", (e) => {
 
 
 
-// class Library {
-//   constructor(){
-//     this.library=[]
-//   }
-//   addBookToLibrary(book){
-//     this.library.push(book);
-//     console.log(this.library)
-//   }
-//   removeBookFromLibrary(book){
-//     const n = this.library.indexOf(book);
-//     const removed = this.library.splice(n, 1);
-  
-//   }}
-
-
-
 
 
 
@@ -101,30 +85,7 @@ deleteBookFromLibrary(){
  
 }
 
-// function addBookToLibrary(
-//   newTitle,
-//   newAuthor,
-//   newPages,
-//   newRead,
-//   newRating,
-//   bookId,
-  
-// ) {
-//   const book = new Book(
-//     newTitle,
-//     newAuthor,
-//     newPages,
-//     newRead,
-//     newRating,
-//     (bookId = crypto.randomUUID())
-//   );
 
-//   myLibrary.push(book);
-//   console.log(myLibrary)
-
-//   // addBookToDom();
-//   displayObjects();
-// }
 
 function displayObjects() {
   container.innerHTML = "";
@@ -249,7 +210,63 @@ function getDeleteButton() {
   });
 }
 
-submitButton.addEventListener("click", (e) => {
+
+
+//Form validation
+titleInput.addEventListener("input", (event)=>{
+  if(titleInput.validity.tooShort) {
+    titleInput.setCustomValidity("Book titles need at least one character...")
+  } else {
+    titleInput.setCustomValidity("");
+  }
+})
+
+authorInput.addEventListener("input", (event)=>{
+  if(authorInput.validity.tooShort) {
+    authorInput.setCustomValidity("Authors usually spell their names with letters")
+  } else {
+    authorInput.setCustomValidity("");
+  }
+})
+
+pagesInput.addEventListener("input", (event)=>{
+  if(pagesInput.validity.rangeUnderflow) {
+    pagesInput.setCustomValidity("Surely the book has at least one page?")
+  } else {
+    pagesInput.setCustomValidity("");
+  }
+})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const form = document.getElementById("book-form");
+
+
+form.addEventListener("submit", (e) => {
   e.preventDefault();
 
   const readValue = () => (readInput.value === "yes" ? "Yes" : "No");
@@ -271,4 +288,6 @@ function clearDialogFields() {
   authorInput.value = "";
   pagesInput.value = "";
 }
+
+
 
